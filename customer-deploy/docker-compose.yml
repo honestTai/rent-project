@@ -162,6 +162,8 @@ services:
     environment:
       <<: [*java-env, *platform-env]
       SPRING_PROFILES_ACTIVE: prod,docker
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health
+      MANAGEMENT_ENDPOINT_GATEWAY_ENABLED: 'false'
       JAVA_OPTS: ${JAVA_OPTS_GATEWAY:--Xms160m -Xmx384m -XX:MaxMetaspaceSize=160m -XX:+ExitOnOutOfMemoryError}
       LOGGING_FILE_PATH: /app/service-logs/equipment-gateway
       GATEWAY_REDIS_HOST: redis

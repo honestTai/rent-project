@@ -59,4 +59,9 @@ management:
   endpoints:
     web:
       exposure:
-        include: gateway,health,info
+        include: health
+  endpoint:
+    gateway:
+      enabled: false
+    health:
+      show-details: never
